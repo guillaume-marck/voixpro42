@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoixPro 42 - Agent IA pour plombiers en Loire</title>
+    <meta name="description" content="Agent IA vocal 24/7 pour qualifier vos appels clients. Chaque appel perdu = 400€ de chiffre. VoixPro 42 coûte 300€/mois. Mise en place 24h. Zéro engagement.">
+    <meta name="keywords" content="agent IA, plombier Loire, téléphone, réponse appel, lead qualification">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VoixPro 42 - Agent IA vocal pour plombiers">
+    <meta property="og:description" content="Ne perdez plus jamais un appel client pendant vos interventions. Agent IA 24/7 pour vos appels.">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect fill='%231e3a5f' width='1200' height='630'/%3E%3C/svg%3E">
+    <meta property="og:url" content="https://voixpro42.fr">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1e40af;
+            --color-dark: #0f172a;
+            --color-accent: #3b82f6;
+            --color-light: #f0f9ff;
+            --color-text: #1e293b;
+            --color-muted: #64748b;
+            --color-border: #e2e8f0;
+            --color-success: #10b981;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            background: var(--color-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .cta-button {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background: #1e3a8a;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-dark);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--color-muted);
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Features Section */
+        .features {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-dark);
+        }
+
+        .section-title p {
+            color: var(--color-muted);
+            font-size: 1.125rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .feature-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-dark);
+        }
+
+        .feature-card p {
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--color-dark);
+            color: white;
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .problem-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-2xl) 0;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .stat p {
+            margin-top: var(--spacing-sm);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: var(--spacing-2xl) 0;
+            background: white;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .pricing-card {
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: var(--spacing-md) 0;
+        }
+
+        .pricing-card ul {
+            text-align: left;
+            list-style: none;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .pricing-card ul li {
+            padding: var(--spacing-sm) 0;
+            color: var(--color-muted);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .pricing-card ul li:before {
+            content: "✓ ";
+            color: var(--color-success);
+            font-weight: bold;
+            margin-right: var(--spacing-sm);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+            margin: var(--spacing-2xl) 0 0 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-lg);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.75rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero, .features, .problem-section, .pricing-section, .cta-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">VoixPro 42</div>
+            <ul class="nav-links">
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#pricing">Tarifs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button">Démo Gratuite</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Ne Perdez Plus Jamais un Appel Client</h1>
+            <p>Agent IA vocal 24/7 qui qualifie vos appels pendant que vous travaillez. Augmentez vos revenus en répondant à chaque prospect.</p>
+            <div class="hero-buttons">
+                <button class="cta-button">Commencer Maintenant</button>
+                <button class="cta-button secondary">Voir la Démo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pourquoi VoixPro 42?</h2>
+                <p>Conçu spécifiquement pour les plombiers de Loire</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Qualification Automatique</h3>
+                    <p>Collecte les infos essentielles : localisation, urgence, type de travail. Vous ne recevez que des leads chauds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Disponibilité 24/7</h3>
+                    <p>Répond à tous vos appels, même pendant vos interventions. Aucun client potentiel ne passe inaperçu.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Installation en 24h</h3>
+                    <p>Zéro engagement technique. On s'occupe de tout. Vous commencez à recevoir des leads en quelques heures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>ROI Garanti</h3>
+                    <p>300€/mois. Chaque appel manqué = 400€ de chiffre perdu. Vous êtes rentable au premier mois.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Intégration Simple</h3>
+                    <p>Compatibilité avec votre numéro existant. Aucune modification d'infrastructure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Support Technique</h3>
+                    <p>Équipe disponible 24/7 pour optimiser vos scripts de qualification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2>Le Problème des Plombiers Indépendants</h2>
+            <p style="font-size: 1.125rem; margin: var(--spacing-lg) 0;">Vous êtes en chantier → Vous manquez l'appel → Le client appelle un concurrent → Vous perdez la mission</p>
+            <div class="problem-stats">
+                <div class="stat">
+                    <div class="number">23%</div>
+                    <p>D'appels manqués en moyenne par plombier</p>
+                </div>
+                <div class="stat">
+                    <div class="number">400€</div>
+                    <p>Perte par appel manqué (estimation basse)</p>
+                </div>
+                <div class="stat">
+                    <div class="number">9200€</div>
+                    <p>Chiffre perdu par mois en moyenne (23% × 400€ × 1000 appels)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tarification Simple et Transparente</h2>
+                <p>Pas de frais cachés. Zéro engagement. Résiliable à tout moment.</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">99€<span style="font-size: 0.5em;">/mois</span></div>
+                    <p style="color: var(--color-muted);">Pour tester</p>
+                    <ul>
+                        <li>300 appels/mois</li>
+                        <li>Qualification basique</li>
+                        <li>Support email</li>
+                        <li>Résiliation flexible</li>
+                    </ul>
+                    <button class="cta-button secondary" style="width: 100%; margin-top: var(--spacing-md);">Commencer</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">300€<span style="font-size: 0.5em;">/mois</span></div>
+                    <p style="color: var(--color-muted);">Le Plus Populaire</p>
+                    <ul>
+                        <li>Appels Illimités</li>
+                        <li>Qualification Avancée (localisation, urgence, type de travail)</li>
+                        <li>Support 24/7 par téléphone</li>
+                        <li>Optimization mensuelle gratuite</li>
+                        <li>Intégration WhatsApp/SMS</li>
+                        <li>Résiliation flexible</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%; margin-top: var(--spacing-md);">Démarrer la Démo</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Sur Devis</div>
+                    <p style="color: var(--color-muted);">Pour les équipes</p>
+                    <ul>
+                        <li>Appels illimités</li>
+                        <li>Qualification sur mesure</li>
+                        <li>Plusieurs numéros</li>
+                        <li>Support dédié</li>
+                        <li>Intégrations custom (CRM, agenda)</li>
+                        <li>SLA Garanti</li>
+                    </ul>
+                    <button class="cta-button secondary" style="width: 100%; margin-top: var(--spacing-md);">Contacter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à Doubler Vos Revenus?</h2>
+            <p>Démonstration gratuite. Aucun engagement. Résultats en 24h.</p>
+            <button class="cta-button" style="background: white; color: var(--color-primary); font-weight: 600; font-size: 1rem; padding: var(--spacing-md) var(--spacing-xl);">Réserver une Démo</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VoixPro 42</h3>
+                    <p>Agent IA pour les plombiers de Loire</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#pricing">Tarifs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"></a></li>
+                        <li><a href="#"></a></li>
+                        <li><a href="#"></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VoixPro 42. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
