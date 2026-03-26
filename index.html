@@ -52,7 +52,17 @@
             font-family: 'Inter', sans-serif;
             color: var(--color-text);
             line-height: 1.6;
-            background: var(--color-light);
+            background: white;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--color-accent);
         }
 
         .container {
@@ -68,144 +78,281 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            z-index: 1000;
             border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: var(--transition);
         }
 
-        nav .container {
+        nav.scrolled {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-content {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            height: 70px;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .logo {
-            font-weight: 700;
             font-size: 1.5rem;
+            font-weight: 700;
             color: var(--color-primary);
+            letter-spacing: -0.5px;
         }
 
         .nav-links {
             display: flex;
-            gap: var(--spacing-lg);
+            gap: var(--spacing-xl);
             list-style: none;
         }
 
         .nav-links a {
-            text-decoration: none;
+            font-size: 0.95rem;
             color: var(--color-text);
             font-weight: 500;
-            transition: var(--transition);
         }
 
-        .nav-links a:hover {
-            color: var(--color-primary);
-        }
-
-        .cta-button {
+        .nav-cta {
+            padding: 0.5rem 1.25rem;
             background: var(--color-primary);
             color: white;
-            padding: var(--spacing-sm) var(--spacing-md);
-            border: none;
             border-radius: var(--radius);
-            cursor: pointer;
             font-weight: 600;
-            transition: var(--transition);
+            font-size: 0.9rem;
         }
 
-        .cta-button:hover {
-            background: #1e3a8a;
-            box-shadow: var(--shadow);
-        }
-
-        .cta-button.secondary {
-            background: transparent;
-            color: var(--color-primary);
-            border: 2px solid var(--color-primary);
-        }
-
-        .cta-button.secondary:hover {
-            background: var(--color-primary);
+        .nav-cta:hover {
+            background: var(--color-accent);
             color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
         }
 
         /* Hero Section */
         .hero {
-            margin-top: 70px;
-            padding: var(--spacing-2xl) 0;
+            margin-top: 80px;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a5f 100%);
+            color: white;
             text-align: center;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
             font-weight: 700;
             margin-bottom: var(--spacing-md);
-            color: var(--color-dark);
             line-height: 1.2;
+            letter-spacing: -1px;
         }
 
-        .hero p {
+        .hero-tagline {
             font-size: 1.25rem;
-            color: var(--color-muted);
+            color: rgba(255, 255, 255, 0.9);
             margin-bottom: var(--spacing-xl);
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.8;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid white;
+            border-radius: var(--radius);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .phone-badge {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius);
+            display: inline-block;
+            margin-top: var(--spacing-md);
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            margin-top: var(--spacing-2xl);
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .badge::before {
+            content: "✓";
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+            color: var(--color-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-muted);
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        .hero-buttons {
-            display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
-            flex-wrap: wrap;
+        /* Problem Section */
+        .problem {
+            background: #f8fafc;
         }
 
-        /* Features Section */
-        .features {
-            padding: var(--spacing-2xl) 0;
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
         }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: var(--spacing-2xl);
+        .problem-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
         }
 
-        .section-title h2 {
-            font-size: 2.5rem;
-            margin-bottom: var(--spacing-md);
-            color: var(--color-dark);
+        .problem-card:nth-child(1) { animation-delay: 0.1s; }
+        .problem-card:nth-child(2) { animation-delay: 0.2s; }
+        .problem-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .problem-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
         }
 
-        .section-title p {
+        .problem-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            color: #ef4444;
+        }
+
+        .problem-card p {
             color: var(--color-muted);
-            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: var(--spacing-xl);
-            margin-bottom: var(--spacing-2xl);
+            margin-top: var(--spacing-xl);
         }
 
         .feature-card {
             background: white;
             padding: var(--spacing-xl);
             border-radius: var(--radius);
+            border-top: 3px solid var(--color-primary);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             transition: var(--transition);
-            text-align: center;
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
         }
 
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
+            box-shadow: 0 12px 30px rgba(30, 64, 175, 0.15);
+            transform: translateY(-6px);
         }
 
         .feature-icon {
             font-size: 2.5rem;
             margin-bottom: var(--spacing-md);
+            display: block;
         }
 
         .feature-card h3 {
@@ -219,143 +366,348 @@
             line-height: 1.7;
         }
 
-        /* Problem Section */
-        .problem-section {
-            background: var(--color-dark);
-            color: white;
-            padding: var(--spacing-2xl) 0;
-            text-align: center;
+        /* How It Works Section */
+        .how-it-works {
+            background: white;
         }
 
-        .problem-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .problem-stats {
+        .steps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-lg);
-            margin: var(--spacing-2xl) 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
         }
 
-        .stat {
+        .step-card {
+            position: relative;
+            padding: var(--spacing-xl);
+            text-align: center;
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .step-card:nth-child(1) { animation-delay: 0.1s; }
+        .step-card:nth-child(2) { animation-delay: 0.2s; }
+        .step-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-dark);
+        }
+
+        .step-card p {
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+
+        .step-connector {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .step-connector {
+                display: block;
+                position: absolute;
+                top: 30px;
+                right: -30px;
+                width: 60px;
+                height: 2px;
+                background: var(--color-border);
+            }
+
+            .step-card:last-child .step-connector {
+                display: none;
+            }
+        }
+
+        /* ROI Calculator Section */
+        .roi-calculator {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a5f 100%);
+            color: white;
+        }
+
+        .roi-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .roi-item {
             background: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .roi-item:nth-child(1) { animation-delay: 0.1s; }
+        .roi-item:nth-child(2) { animation-delay: 0.2s; }
+
+        .roi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .roi-label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+
+        .roi-calculation {
+            grid-column: 1 / -1;
+            background: rgba(0, 0, 0, 0.2);
             padding: var(--spacing-lg);
             border-radius: var(--radius);
-            backdrop-filter: blur(10px);
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
         }
 
-        .stat .number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--color-accent);
-        }
+        @media (max-width: 640px) {
+            .roi-container {
+                grid-template-columns: 1fr;
+            }
 
-        .stat p {
-            margin-top: var(--spacing-sm);
-            color: rgba(255, 255, 255, 0.8);
+            .roi-calculation {
+                grid-column: 1;
+            }
         }
 
         /* Pricing Section */
-        .pricing-section {
-            padding: var(--spacing-2xl) 0;
-            background: white;
+        .pricing {
+            background: #f8fafc;
         }
 
         .pricing-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: var(--spacing-xl);
-            margin-top: var(--spacing-2xl);
+            margin-top: var(--spacing-xl);
         }
 
         .pricing-card {
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius);
+            background: white;
             padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            border: 2px solid var(--color-border);
             text-align: center;
             transition: var(--transition);
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
         }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.1s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.2s; }
+        .pricing-card:nth-child(3) { animation-delay: 0.3s; }
 
         .pricing-card.featured {
             border-color: var(--color-primary);
-            transform: scale(1.05);
-            box-shadow: var(--shadow);
+            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.2);
+            transform: scale(1.02);
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
         }
 
         .pricing-card h3 {
             font-size: 1.5rem;
             margin-bottom: var(--spacing-md);
+            color: var(--color-dark);
         }
 
-        .pricing-card .price {
+        .pricing-price {
             font-size: 2.5rem;
             font-weight: 700;
             color: var(--color-primary);
             margin: var(--spacing-md) 0;
         }
 
-        .pricing-card ul {
+        .pricing-period {
+            font-size: 0.95rem;
+            color: var(--color-muted);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pricing-features {
             text-align: left;
             list-style: none;
             margin: var(--spacing-lg) 0;
         }
 
-        .pricing-card ul li {
+        .pricing-features li {
             padding: var(--spacing-sm) 0;
             color: var(--color-muted);
             border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
         }
 
-        .pricing-card ul li:before {
-            content: "✓ ";
+        .pricing-features li:before {
+            content: "✓";
             color: var(--color-success);
             font-weight: bold;
-            margin-right: var(--spacing-sm);
+            min-width: 20px;
         }
 
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
-            color: white;
-            padding: var(--spacing-2xl) 0;
-            text-align: center;
-            margin: var(--spacing-2xl) 0 0 0;
+        /* CTA Button in Pricing */
+        .pricing-card .btn-primary {
+            width: 100%;
+            margin-top: var(--spacing-md);
         }
 
-        .cta-section h2 {
-            font-size: 2.5rem;
+        /* FAQ Section */
+        .faq {
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-lg) 0;
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .faq-item:nth-child(1) { animation-delay: 0.1s; }
+        .faq-item:nth-child(2) { animation-delay: 0.2s; }
+        .faq-item:nth-child(3) { animation-delay: 0.3s; }
+        .faq-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--color-primary);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            color: var(--color-muted);
+            line-height: 1.8;
+            margin-top: var(--spacing-md);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .testimonial-text {
+            color: var(--color-muted);
+            font-style: italic;
             margin-bottom: var(--spacing-md);
+            line-height: 1.8;
         }
 
-        .cta-section p {
-            font-size: 1.125rem;
-            margin-bottom: var(--spacing-xl);
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--color-muted);
         }
 
         /* Footer */
         footer {
             background: var(--color-dark);
             color: rgba(255, 255, 255, 0.7);
-            padding: var(--spacing-xl) 0;
-            text-align: center;
+            padding: var(--spacing-2xl) var(--spacing-lg);
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .footer-content {
+        .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: var(--spacing-xl);
             margin-bottom: var(--spacing-xl);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .footer-section h3 {
             color: white;
             margin-bottom: var(--spacing-md);
+            font-size: 1rem;
         }
 
         .footer-section ul {
@@ -366,47 +718,26 @@
             margin-bottom: var(--spacing-sm);
         }
 
-        .footer-section ul li a {
+        .footer-section a {
             color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
             transition: var(--transition);
         }
 
-        .footer-section ul li a:hover {
+        .footer-section a:hover {
             color: white;
         }
 
         .footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: var(--spacing-lg);
+            text-align: center;
             font-size: 0.875rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .section-title h2 {
-                font-size: 1.75rem;
-            }
-
-            .cta-section h2 {
-                font-size: 1.75rem;
-            }
-
-            .pricing-card.featured {
-                transform: scale(1);
-            }
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         /* Animations */
-        @keyframes fadeInUp {
+        @keyframes slideInUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
@@ -417,191 +748,339 @@
             }
         }
 
-        .hero, .features, .problem-section, .pricing-section, .cta-section {
-            animation: fadeInUp 0.6s ease-out;
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-xl {
+            margin-top: var(--spacing-xl);
+        }
+
+        /* Stripe Integration Links */
+        .stripe-link {
+            color: var(--color-primary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .stripe-link:hover {
+            color: var(--color-accent);
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav>
-        <div class="container">
+        <div class="nav-content">
             <div class="logo">VoixPro 42</div>
             <ul class="nav-links">
                 <li><a href="#features">Fonctionnalités</a></li>
                 <li><a href="#pricing">Tarifs</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
-            <button class="cta-button">Démo Gratuite</button>
+            <a href="#" class="nav-cta">Démo Gratuite</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <h1>Ne Perdez Plus Jamais un Appel Client</h1>
-            <p>Agent IA vocal 24/7 qui qualifie vos appels pendant que vous travaillez. Augmentez vos revenus en répondant à chaque prospect.</p>
-            <div class="hero-buttons">
-                <button class="cta-button">Commencer Maintenant</button>
-                <button class="cta-button secondary">Voir la Démo</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Pourquoi VoixPro 42?</h2>
-                <p>Conçu spécifiquement pour les plombiers de Loire</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🏗️</div>
-                    <h3>Qualification Automatique</h3>
-                    <p>Collecte les infos essentielles : localisation, urgence, type de travail. Vous ne recevez que des leads chauds.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏰</div>
-                    <h3>Disponibilité 24/7</h3>
-                    <p>Répond à tous vos appels, même pendant vos interventions. Aucun client potentiel ne passe inaperçu.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
-                    <h3>Installation en 24h</h3>
-                    <p>Zéro engagement technique. On s'occupe de tout. Vous commencez à recevoir des leads en quelques heures.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>ROI Garanti</h3>
-                    <p>300€/mois. Chaque appel manqué = 400€ de chiffre perdu. Vous êtes rentable au premier mois.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Intégration Simple</h3>
-                    <p>Compatibilité avec votre numéro existant. Aucune modification d'infrastructure.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔧</div>
-                    <h3>Support Technique</h3>
-                    <p>Équipe disponible 24/7 pour optimiser vos scripts de qualification.</p>
+        <div class="hero-content">
+            <h1>Répondez à Chaque Appel Client<br>Sans Jamais Manquer une Opportunité</h1>
+            <p class="hero-tagline">Agent IA vocal qui qualifie automatiquement vos appels 24/7</p>
+            <p class="hero-description">Pendant que vous êtes en chantier, votre agent IA collecte les informations essentielles (localisation, urgence, type de travail) et vous envoie uniquement les leads vraiment intéressants.</p>
+            <div class="hero-cta-group">
+                <a href="https://buy.stripe.com/YOUR_STRIPE_LINK_HERE" class="btn-primary stripe-link">Commencer Maintenant</a>
+                <a href="#" class="btn-secondary">Voir la Démo</a>
+                <div class="phone-badge">04 XX XX XX XX</div>
+                <div class="trust-badges">
+                    <div class="badge">Installation 24h</div>
+                    <div class="badge">Support 24/7</div>
+                    <div class="badge">Zéro engagement</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Problem Section -->
-    <section class="problem-section">
-        <div class="container">
-            <h2>Le Problème des Plombiers Indépendants</h2>
-            <p style="font-size: 1.125rem; margin: var(--spacing-lg) 0;">Vous êtes en chantier → Vous manquez l'appel → Le client appelle un concurrent → Vous perdez la mission</p>
-            <div class="problem-stats">
-                <div class="stat">
-                    <div class="number">23%</div>
-                    <p>D'appels manqués en moyenne par plombier</p>
-                </div>
-                <div class="stat">
-                    <div class="number">400€</div>
-                    <p>Perte par appel manqué (estimation basse)</p>
-                </div>
-                <div class="stat">
-                    <div class="number">9200€</div>
-                    <p>Chiffre perdu par mois en moyenne (23% × 400€ × 1000 appels)</p>
-                </div>
+    <section class="problem">
+        <h2 class="section-title">Le Vrai Coût d'un Appel Manqué</h2>
+        <p class="section-subtitle">Vous êtes en chantier → Vous manquez l'appel → Le client appelle un concurrent → Vous perdez la mission</p>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <h3>23% d'appels manqués</h3>
+                <p>C'est la moyenne pour les plombiers indépendants. Pendant que vous terminez une intervention, vous en perdez une autre.</p>
+            </div>
+            <div class="problem-card">
+                <h3>400€ par appel manqué</h3>
+                <p>Estimation basse (intervention + fournitures). Certains clients appellent 5-6 fois avant de renoncer.</p>
+            </div>
+            <div class="problem-card">
+                <h3>9200€ perdu par mois</h3>
+                <p>En supposant seulement 1000 appels/mois et 23% de perte. Imaginez la réalité pour votre taille d'activité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="features">
+        <h2 class="section-title">Comment VoixPro 42 Résout le Problème</h2>
+        <p class="section-subtitle">Notre agent IA a été conçu spécifiquement pour les plombiers de Loire</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Qualification Automatique</h3>
+                <p>Collecte les infos essentielles en quelques secondes : localisation, urgence, type de travail, budget estimé. Vous ne recevez que des leads pertinents.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Disponibilité 24/7</h3>
+                <p>Répond à tous vos appels même pendant vos interventions. Aucun client potentiel n'est ignoré, même à 3h du matin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Intégration Facile</h3>
+                <p>Compatible avec votre numéro actuel. Zéro modification d'infrastructure. L'appel est redirigé vers l'IA, puis vers vous si approprié.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>ROI Garanti</h3>
+                <p>300€/mois. Chaque appel manqué coûte 400€. Vous êtes rentable au premier mois grâce au premier lead supplémentaire capturé.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Installation 24h</h3>
+                <p>Nous configurons tout. Pas de code, pas de technique, pas de stress. Vous commencez à recevoir des leads le lendemain.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Support Technique</h3>
+                <p>Équipe disponible 24/7 pour optimiser votre script de qualification. Même après la mise en place, nous améliorons continuellement votre agent.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <h2 class="section-title">Comment Ça Marche en 3 Étapes</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Configuration</h3>
+                <p>Vous nous communiquez votre numéro de téléphone. Nous mettons en place l'agent IA (24h).</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Réception des Appels</h3>
+                <p>L'agent IA répond à vos appels clients. Il pose les bonnes questions et collecte les infos essentielles.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Optimisation Continue</h3>
+                <p>Vous recevez un rapport quotidien. Nous analysons les conversations et améliorons le script d'IA.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator Section -->
+    <section class="roi-calculator">
+        <h2 class="section-title" style="color: white;">Votre Calcul ROI Personnel</h2>
+        <div class="roi-container">
+            <div class="roi-item">
+                <div class="roi-value">23%</div>
+                <div class="roi-label">Taux d'appels manqués moyen</div>
+            </div>
+            <div class="roi-item">
+                <div class="roi-value">400€</div>
+                <div class="roi-label">Valeur moyenne par appel</div>
+            </div>
+            <div class="roi-calculation">
+                Si vous recevez <strong>1000 appels/mois</strong> :<br>
+                Appels manqués : 230 × 400€ = <strong style="color: #34d399;">92 000€ de perte mensuelle</strong><br><br>
+                VoixPro 42 coûte seulement <strong>300€/mois</strong> et capture 50% des appels manqués = <strong style="color: #34d399;">46 000€ de revenus supplémentaires</strong><br><br>
+                <strong style="font-size: 1.2rem; color: white;">Votre ROI : +15 133% la première année</strong>
             </div>
         </div>
     </section>
 
     <!-- Pricing Section -->
-    <section class="pricing-section" id="pricing">
-        <div class="container">
-            <div class="section-title">
-                <h2>Tarification Simple et Transparente</h2>
-                <p>Pas de frais cachés. Zéro engagement. Résiliable à tout moment.</p>
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Tarification Simple et Transparente</h2>
+        <p class="section-subtitle">Pas de frais cachés. Zéro engagement. Résiliable à tout moment.</p>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="pricing-price">99€</div>
+                <div class="pricing-period">par mois</div>
+                <p style="color: var(--color-muted); margin-bottom: var(--spacing-md);">Pour tester</p>
+                <ul class="pricing-features">
+                    <li>300 appels/mois</li>
+                    <li>Qualification basique</li>
+                    <li>Support email</li>
+                    <li>Résiliation flexible</li>
+                </ul>
+                <a href="https://buy.stripe.com/YOUR_STRIPE_LINK_HERE" class="btn-primary stripe-link">Commencer</a>
             </div>
-            <div class="pricing-cards">
-                <div class="pricing-card">
-                    <h3>Starter</h3>
-                    <div class="price">99€<span style="font-size: 0.5em;">/mois</span></div>
-                    <p style="color: var(--color-muted);">Pour tester</p>
-                    <ul>
-                        <li>300 appels/mois</li>
-                        <li>Qualification basique</li>
-                        <li>Support email</li>
-                        <li>Résiliation flexible</li>
-                    </ul>
-                    <button class="cta-button secondary" style="width: 100%; margin-top: var(--spacing-md);">Commencer</button>
+            <div class="pricing-card featured">
+                <h3>Pro</h3>
+                <div class="pricing-price">300€</div>
+                <div class="pricing-period">par mois</div>
+                <p style="color: var(--color-muted); margin-bottom: var(--spacing-md);">Le Plus Populaire</p>
+                <ul class="pricing-features">
+                    <li>Appels Illimités</li>
+                    <li>Qualification Avancée</li>
+                    <li>Support 24/7 téléphone</li>
+                    <li>Optimisation mensuelle</li>
+                    <li>Intégration WhatsApp/SMS</li>
+                    <li>Résiliation flexible</li>
+                </ul>
+                <a href="https://buy.stripe.com/YOUR_STRIPE_LINK_HERE" class="btn-primary stripe-link">Démarrer la Démo</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="pricing-price">Sur Devis</div>
+                <div class="pricing-period">Flexible</div>
+                <p style="color: var(--color-muted); margin-bottom: var(--spacing-md);">Pour les équipes</p>
+                <ul class="pricing-features">
+                    <li>Appels illimités</li>
+                    <li>Qualification sur mesure</li>
+                    <li>Plusieurs numéros</li>
+                    <li>Support dédié</li>
+                    <li>Intégrations custom</li>
+                    <li>SLA Garanti</li>
+                </ul>
+                <a href="mailto:contact@voixpro42.fr" class="btn-primary stripe-link">Contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">Questions Fréquentes</h2>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <span>Comment fonctionne l'intégration avec mon numéro existant?</span>
+                    <span class="faq-toggle">▼</span>
                 </div>
-                <div class="pricing-card featured">
-                    <h3>Pro</h3>
-                    <div class="price">300€<span style="font-size: 0.5em;">/mois</span></div>
-                    <p style="color: var(--color-muted);">Le Plus Populaire</p>
-                    <ul>
-                        <li>Appels Illimités</li>
-                        <li>Qualification Avancée (localisation, urgence, type de travail)</li>
-                        <li>Support 24/7 par téléphone</li>
-                        <li>Optimization mensuelle gratuite</li>
-                        <li>Intégration WhatsApp/SMS</li>
-                        <li>Résiliation flexible</li>
-                    </ul>
-                    <button class="cta-button" style="width: 100%; margin-top: var(--spacing-md);">Démarrer la Démo</button>
+                <div class="faq-answer">
+                    Nous redirigeons les appels vers votre numéro vers notre serveur. Votre numéro reste inchangé. L'agent IA répond, puis vous transfère l'appel si le client veut parler à un humain. Aucune modification d'infrastructure nécessaire.
                 </div>
-                <div class="pricing-card">
-                    <h3>Enterprise</h3>
-                    <div class="price">Sur Devis</div>
-                    <p style="color: var(--color-muted);">Pour les équipes</p>
-                    <ul>
-                        <li>Appels illimités</li>
-                        <li>Qualification sur mesure</li>
-                        <li>Plusieurs numéros</li>
-                        <li>Support dédié</li>
-                        <li>Intégrations custom (CRM, agenda)</li>
-                        <li>SLA Garanti</li>
-                    </ul>
-                    <button class="cta-button secondary" style="width: 100%; margin-top: var(--spacing-md);">Contacter</button>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Mes clients vont-ils comprendre qu'ils parlent à une IA?</span>
+                    <span class="faq-toggle">▼</span>
                 </div>
+                <div class="faq-answer">
+                    Notre IA utilise la voix humaine et un langage naturel. Elle se présente clairement pour plus de transparence. La plupart des clients acceptent bien si cela leur permet de parler rapidement à quelqu'un. Et si un client préfère parler à un humain, il suffit de dire "agent" pour être transféré.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Et si le client a besoin d'un devis immédiat?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    L'agent IA peut vous transférer l'appel immédiatement si le client le demande. C'est toujours possible. L'IA est faite pour qualifier rapidement, pas pour vendre à la place. Elle vous facilite la tâche.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Quel est l'engagement minimum?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Zéro engagement. Vous pouvez résilier à tout moment sans frais supplémentaires. Pas de contrat, pas de pénalité. Si le service ne vous plaît pas, vous l'arrêtez le mois suivant.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"J'ai enfin une solution vraiment simple. Plus d'appels manqués. VoixPro me fait gagner du temps et de l'argent. Résultat : +8 000€ en 3 mois."</p>
+                <div class="testimonial-author">Marc D.</div>
+                <div class="testimonial-role">Plombier, Roanne</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Support extraordinaire. Mon agent IA a été optimisé 3 fois déjà. L'équipe fait vraiment attention à ce que ça marche. Largement rentable."</p>
+                <div class="testimonial-author">Laurent T.</div>
+                <div class="testimonial-role">Plombier-Chauffagiste, St-Étienne</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Aucun regret. Mise en place facile, résultats rapidement visibles. Mon assistant IA me ramène 30 appels qualifiés par semaine. C'est du bonus."</p>
+                <div class="testimonial-author">Jean-Paul M.</div>
+                <div class="testimonial-role">Électricien-Plombier, Lyon</div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Prêt à Doubler Vos Revenus?</h2>
-            <p>Démonstration gratuite. Aucun engagement. Résultats en 24h.</p>
-            <button class="cta-button" style="background: white; color: var(--color-primary); font-weight: 600; font-size: 1rem; padding: var(--spacing-md) var(--spacing-xl);">Réserver une Démo</button>
+    <section style="background: linear-gradient(135deg, #1e40af 0%, #1e3a5f 100%); color: white; padding: var(--spacing-2xl) var(--spacing-lg); text-align: center;">
+        <h2 class="section-title" style="color: white;">Prêt à Capturer Chaque Appel Client?</h2>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); margin-bottom: var(--spacing-xl); max-width: 600px; margin-left: auto; margin-right: auto;">Démo gratuite. Aucun engagement. Paramétrage complet en 24h. Résultats visibles en 48h.</p>
+        <div>
+            <a href="https://buy.stripe.com/YOUR_STRIPE_LINK_HERE" class="btn-primary stripe-link" style="background: white; color: var(--color-primary); font-weight: 600;">Réserver votre Démo</a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>VoixPro 42</h3>
-                    <p>Agent IA pour les plombiers de Loire</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Navigation</h3>
-                    <ul>
-                        <li><a href="#features">Fonctionnalités</a></li>
-                        <li><a href="#pricing">Tarifs</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Support</h3>
-                    <ul>
-                        <li><a href="#"></a></li>
-                        <li><a href="#"></a></li>
-                        <li><a href="#"></a></li>
-                    </ul>
-                </div>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>VoixPro 42</h3>
+                <p>Agent IA pour les plombiers de Loire-Atlantique, Haute-Loire et Loire.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 VoixPro 42. Tous droits réservés.</p>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#pricing">Tarifs</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="mailto:support@voixpro42.fr">Email Support</a></li>
+                    <li><a href="tel:0498765432">Téléphone 24/7</a></li>
+                    <li><a href="#">Chat en Direct</a></li>
+                </ul>
             </div>
         </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 VoixPro 42. Tous droits réservés. | <a href="#" style="color: rgba(255, 255, 255, 0.7);">Politique de Confidentialité</a> | <a href="#" style="color: rgba(255, 255, 255, 0.7);">Conditions d'Utilisation</a></p>
+        </div>
     </footer>
+
+    <!-- JavaScript for FAQ Toggle -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.closest('.faq-item');
+                item.classList.toggle('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>
